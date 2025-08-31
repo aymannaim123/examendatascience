@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Examen – Data Science Level 1 (QCM)</title>
+<style>
+:root{
+  --primary:#0066cc;
+  --primary-2:#00aaaa;
+  --ink:#182028;
+  --soft:#f5f7fa;
+  --slate:#46505a;
+  --ok:#0a8a5a;
+  --warn:#c17a00;
+  --danger:#d33a3a;
+  --card: #ffffff;
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+  --radius: 14px;
+  --speed: .25s;
+  --grad: linear-gradient(135deg,var(--primary) 0%, var(--primary-2) 100%);
+  --grad-dark: linear-gradient(135deg,#0c51a8 0%, #0a8b8b 100%);
+  font-synthesis-weight: none;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+               Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans",
+               "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at -10% -10%, #e6f0ff 0%, transparent 60%),
+    radial-gradient(1200px 600px at 120% 120%, #e6fffb 0%, transparent 60%),
+    #fbfcfe;
+}
+
+/* Header */
+.header{
+  background: var(--grad);
+  color:#fff;
+  padding: 18px clamp(16px, 4vw, 36px);
+  position: sticky; top:0; z-index: 20;
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+.header-inner{
+  max-width: 980px; margin: 0 auto;
+  display:flex; align-items:center; gap:18px; justify-content:space-between;
+}
+.brand{
+  display:flex; align-items:center; gap:14px;
+}
+.brand .logo{
+  width:42px; height:42px; border-radius:50%;
+  background:#fff; color:var(--primary);
+  display:grid; place-items:center; font-weight:800; box-shadow: var(--shadow);
+}
+.brand h1{font-size:clamp(16px,2.5vw,20px); margin:0; line-height:1.15}
+.meta{
+  display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  font-size: 15px;
+}
+.meta .pill{
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.25);
+  padding:6px 12px; border-radius:999px;
+  backdrop-filter: blur(6px);
+}
+
+/* Containers */
+.container{max-width:980px; margin: 24px auto; padding: 0 16px;}
+.card{
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(18px,3vw,28px);
+  position:relative;
+}
+.card h2{
+  margin:0 0 10px 0; font-size: clamp(18px,3vw,22px);
+}
+.helper{color:#67707b; font-size:14px; margin-bottom:14px}
+
+/* Gate (name) */
+.gate{
+  display:grid; gap:14px; justify-items:center; text-align:center;
+  padding:40px 18px;
+  background: linear-gradient(180deg, #ffffffaa 0%, #ffffff 100%);
+}
+.name-wrap{
+  display:flex; gap:10px; width:min(560px,100%);
+}
+input[type="text"]{
+  flex:1;
+  border:1px solid #e2e8f0; padding:14px 14px; border-radius:12px;
+  font-size:16px; outline:none; background:#fff;
+}
+input[type="text"]:focus{border-color: var(--primary)}
+.btn{
+  appearance:none; border:none; cursor:pointer;
+  padding: 12px 16px; border-radius:12px;
+  font-weight:700; color:#fff; background: var(--grad);
+  transition: transform var(--speed), box-shadow var(--speed), background var(--speed);
+  box-shadow: 0 10px 18px rgba(0,102,204,.24);
+}
+.btn:hover{ transform: translateY(-1px); background: var(--grad-dark);}
+.btn:disabled{opacity:.5; cursor:not-allowed; transform:none}
+
+/* Exam */
+.progress{
+  height: 10px; background:#eef2f6; border-radius:999px; overflow:hidden; margin:10px 0 18px 0;
+}
+.progress > div{height:100%; width:0%; background: var(--grad); transition: width .35s ease}
+
+.question{
+  font-size: clamp(16px,2.4vw,18px);
+  margin: 12px 0 8px 0;
+  font-weight: 700;
+}
+.options{display:grid; gap:10px; margin: 14px 0 8px 0;}
+.opt{
+  border:1px solid #e4e8ee; border-radius:12px; padding:12px 14px;
+  display:flex; gap:12px; align-items:flex-start; cursor:pointer; transition: border var(--speed), background var(--speed);
+  background: #fff;
+}
+.opt:hover{ border-color: var(--primary); background:#f8fbff}
+.opt input{margin-top:3px}
+.kbd{
+  width:28px; height:28px; border-radius:8px; background:#f1f5f9; color:#334155;
+  display:grid; place-items:center; font-weight:800; font-size:14px; flex:0 0 auto;
+}
+.actions{
+  display:flex; gap:12px; justify-content:space-between; align-items:center; margin-top: 14px;
+}
+.actions .right{display:flex; gap:10px}
+.muted{color:#667085; font-size:14px}
+
+/* Result */
+.result{
+  text-align:center; padding:30px 18px;
+}
+.badge{
+  display:inline-flex; align-items:center; gap:10px; padding:10px 14px;
+  border-radius:999px; background:#eef7ff; color:#0f5ecf; font-weight:700; margin-bottom:10px;
+}
+.score{
+  font-size: clamp(32px,6vw,44px); font-weight:800; margin: 8px 0 0 0;
+}
+.pass{
+  background: linear-gradient(180deg,#eafff7 0%, #ffffff 100%);
+  border: 1px solid #b4f0d6;
+}
+.pass h2{color:#066b47}
+.fail{
+  background: linear-gradient(180deg,#fff6f6 0%, #ffffff 100%);
+  border: 1px solid #f0c1c1;
+}
+.fail h2{color:#b52626}
+
+/* Confetti */
+.confetti{
+  position: fixed; inset:0; pointer-events:none; overflow:hidden; z-index: 9999;
+}
+.confetti .c{
+  position:absolute; width:10px; height:14px; opacity:.9;
+  transform: translate(-50%,-50%) rotate(0deg);
+  animation: fall 1600ms ease-out forwards;
+}
+@keyframes fall{
+  0%{transform: translate(var(--sx), -10%) rotate(0deg)}
+  100%{transform: translate(var(--ex), 110%) rotate(700deg)}
+}
+
+.footer-note{margin-top:10px; color:#6b7280; font-size:13px}
+.hide{display:none !important}
+@media (max-width:640px){
+  .name-wrap{flex-direction:column}
+  .actions{flex-direction:column-reverse; align-items:stretch}
+  .actions .right{justify-content:space-between}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">DS</div>
+      <h1>Examen — Data Science Level 1</h1>
+    </div>
+    <div class="meta">
+      <div class="pill" id="candidate-pill">Candidat : <strong id="candidate-name">—</strong></div>
+      <div class="pill">Durée : <strong>15 min</strong></div>
+      <div class="pill">Temps restant : <strong id="timer">15:00</strong></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Gate: ask for the name -->
+  <section id="gate" class="card gate">
+    <h2>Bienvenue !</h2>
+    <p class="helper">Saisissez votre nom pour commencer l’épreuve (QCM, 20 questions, <strong>15 min</strong>). Une seule bonne réponse par question.</p>
+    <div class="name-wrap">
+      <input id="name" type="text" placeholder="Nom et prénom" autocomplete="name" />
+      <button id="start" class="btn">Commencer l’examen</button>
+    </div>
+    <div class="helper">Votre nom sera affiché en haut et dans l’écran de résultat.</div>
+  </section>
+
+  <!-- Exam -->
+  <section id="exam" class="card hide">
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <div class="muted" id="qpos">Question 1 / 20</div>
+    <div class="question" id="qtext"></div>
+    <div class="options" id="opts"></div>
+
+    <div class="actions">
+      <div class="muted">Cochez une option pour continuer.</div>
+      <div class="right">
+        <button id="next" class="btn" disabled>Valider &amp; suivant</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="card result hide">
+    <div id="result-badge" class="badge">Résultat</div>
+    <h2 id="result-title">Score final</h2>
+    <div id="score" class="score">0 / 20</div>
+    <p id="result-sub" class="helper"></p>
+    <button id="retry" class="btn">Recommencer</button>
+    <div class="footer-note">Aucune correction détaillée n’est affichée pendant l’épreuve.</div>
+  </section>
+
+</main>
+
+<div id="fx" class="confetti hide" aria-hidden="true"></div>
+
+<script>
+/* ----------------------------- Data ----------------------------- */
+const QUESTIONS = [
+  {
+    q: "Dans le cycle CRISP-DM, quelle étape vise à définir la question et le KPI de succès côté métier ?",
+    a: ["Data Preparation","Business Understanding","Modeling","Deployment"],
+    c: 1
+  },
+  {
+    q: "L'objectif principal de l'étape Évaluation (CRISP-DM) est de…",
+    a: ["Enrichir le dataset avec de nouvelles features","Vérifier que le modèle tient ses promesses hors entraînement","Déployer un service d'inférence en production","Déterminer le budget d'annotation"],
+    c: 1
+  },
+  {
+    q: "Dans Pandas, quelle méthode donne un résumé des types de colonnes et des valeurs manquantes ?",
+    a: ["head()","describe()","info()","value_counts()"],
+    c: 2
+  },
+  {
+    q: "Pour regrouper des lignes par une clé et calculer des agrégats (moyenne, somme…), on utilise :",
+    a: ["merge","groupby","pivot","melt"],
+    c: 1
+  },
+  {
+    q: "Quel graphique est le plus adapté pour comparer la distribution d'une variable continue entre plusieurs groupes ?",
+    a: ["Courbe ROC","Boxplot","Diagramme en secteurs","Nuage de points (scatter)"],
+    c: 1
+  },
+  {
+    q: "Pour explorer visuellement la corrélation entre plusieurs variables numériques, on utilise de préférence :",
+    a: ["Heatmap","Histogramme","Barplot","Violin plot"],
+    c: 0
+  },
+  {
+    q: "Face à des valeurs manquantes dans une variable numérique, une stratégie d'imputation simple recommandée est :",
+    a: ["Remplacer par 0 systématiquement","Supprimer toutes les lignes manquantes","Imputer par la médiane","Encoder en one-hot"],
+    c: 2
+  },
+  {
+    q: "Pour une variable catégorielle nominale (sans ordre), l'encodage recommandé est :",
+    a: ["Ordinal encoding","One-hot encoding","Target encoding","Binarisation par quantiles"],
+    c: 1
+  },
+  {
+    q: "Pourquoi intégrer OneHotEncoder/Imputer/Scaler dans un Pipeline scikit-learn ?",
+    a: ["Pour réduire la taille mémoire du dataset","Pour éviter les fuites d'information et rejouer le même traitement entre train/validation/test","Parce que pandas.get_dummies est obsolète","Pour accélérer systématiquement l'entraînement"],
+    c: 1
+  },
+  {
+    q: "Quel modèle est le plus sensible à l'échelle des features (et donc bénéficie d'un StandardScaler) ?",
+    a: ["Arbre de décision","Random Forest","K-Nearest Neighbors (KNN)","Naive Bayes"],
+    c: 2
+  },
+  {
+    q: "Parmi ces mesures, laquelle est la plus robuste aux outliers pour décrire la tendance centrale ?",
+    a: ["Moyenne","Médiane","Variance","Écart-type"],
+    c: 1
+  },
+  {
+    q: "Quelle corrélation convient le mieux pour des relations monotones non linéaires (ou des rangs) ?",
+    a: ["Pearson","Spearman","Cosine","Aucune de ces réponses"],
+    c: 1
+  },
+  {
+    q: "Pourquoi effectue-t-on un split train/test avant l'entraînement ?",
+    a: ["Pour réduire la complexité du modèle","Pour estimer la généralisation sur des données jamais vues","Pour augmenter artificiellement la taille du dataset","Pour corriger les valeurs manquantes"],
+    c: 1
+  },
+  {
+    q: "Dans un Pipeline, quel est l'avantage principal en pratique ?",
+    a: ["Il remplace automatiquement les hyperparamètres","Il enchaîne proprement pré-traitements et modèle, évalués ensemble en CV","Il garantit que le modèle sera interprétable","Il supprime le besoin de validation croisée"],
+    c: 1
+  },
+  {
+    q: "Quel signe typique d'overfitting observez-vous ?",
+    a: ["Score train élevé et score test faible","Score train faible et score test élevé","Scores train/test identiques","Score test supérieur à 1"],
+    c: 0
+  },
+  {
+    q: "Sur une classification déséquilibrée, quelle métrique est souvent plus pertinente que l'accuracy seule ?",
+    a: ["MSE","F1-score","R²","AIC"],
+    c: 1
+  },
+  {
+    q: "La courbe ROC trace :",
+    a: ["Précision vs Rappel","TPR (Recall) vs FPR","AUC vs F1","Accuracy vs Seuil"],
+    c: 1
+  },
+  {
+    q: "Dans une matrice de confusion, un FN (faux négatif) correspond à :",
+    a: ["Un négatif prédit positivement","Un positif prévu négatif (positif raté)","Un négatif prévu négatif","Un positif prévu positivement"],
+    c: 1
+  },
+  {
+    q: "La validation croisée (k-fold) sert principalement à :",
+    a: ["Augmenter la taille de l'échantillon d'entraînement","Obtenir une estimation plus stable de la performance en moyennant sur plusieurs découpages","Réduire automatiquement le surapprentissage","Éliminer le besoin d'un test set final"],
+    c: 1
+  },
+  {
+    q: "Le but d'un GridSearchCV bien réglé est de :",
+    a: ["Collecter de nouvelles données","Tester automatiquement plusieurs hyperparamètres avec une métrique cible en CV, puis retenir le meilleur","Calibrer les probabilités d'un modèle","Remplacer le pré-traitement"],
+    c: 1
+  }
+];
+
+const TOTAL = QUESTIONS.length;
+const PASS_LIMIT = 10; // must be strictly greater than 10 to pass (i.e., 11+)
+
+/* ----------------------------- State ----------------------------- */
+let nameVal = "";
+let idx = 0; // current question index
+let answers = new Array(TOTAL).fill(null);
+let startTs = 0;
+let timeLeft = 15*60; // 15 minutes in seconds
+let timerId = null;
+
+/* ----------------------------- Elements ----------------------------- */
+const elGate = document.getElementById('gate');
+const elName = document.getElementById('name');
+const elStart = document.getElementById('start');
+
+const elExam = document.getElementById('exam');
+const elQPos = document.getElementById('qpos');
+const elQText = document.getElementById('qtext');
+const elOpts = document.getElementById('opts');
+const elNext = document.getElementById('next');
+const elBar = document.getElementById('bar');
+const elTimer = document.getElementById('timer');
+
+const elCandidateName = document.getElementById('candidate-name');
+
+const elResult = document.getElementById('result');
+const elResultTitle = document.getElementById('result-title');
+const elResultSub = document.getElementById('result-sub');
+const elScore = document.getElementById('score');
+const elRetry = document.getElementById('retry');
+const elFx = document.getElementById('fx');
+const elBadge = document.getElementById('result-badge');
+
+/* --------------------------- Utilities ---------------------------- */
+const pad = n => String(n).padStart(2,'0');
+
+function renderTimer(){
+  const m = Math.floor(timeLeft/60), s = timeLeft%60;
+  elTimer.textContent = `${pad(m)}:${pad(s)}`;
+}
+
+function startTimer(){
+  renderTimer();
+  timerId = setInterval(()=>{
+    timeLeft--;
+    renderTimer();
+    if(timeLeft<=0){
+      clearInterval(timerId);
+      finishExam(true);
+    }
+  }, 1000);
+}
+
+function progress(){
+  const pct = (idx/TOTAL)*100;
+  elBar.style.width = `${pct}%`;
+}
+
+function renderQuestion(i){
+  const q = QUESTIONS[i];
+  elQPos.textContent = `Question ${i+1} / ${TOTAL}`;
+  elQText.textContent = q.q;
+  elOpts.innerHTML = "";
+
+  q.a.forEach((opt, k) => {
+    const id = `q${i}_opt${k}`;
+    const wrap = document.createElement('label');
+    wrap.className = 'opt';
+    wrap.innerHTML = `
+      <div class="kbd">${String.fromCharCode(65+k)}</div>
+      <input type="radio" name="q${i}" id="${id}" value="${k}" ${answers[i]===k?'checked':''} />
+      <div>${opt}</div>
+    `;
+    elOpts.appendChild(wrap);
+  });
+
+  elNext.disabled = (answers[i] === null);
+  elOpts.addEventListener('change', onChoose, { once:true });
+  progress();
+}
+
+function onChoose(e){
+  const target = e.target;
+  if(target && target.type === 'radio'){
+    answers[idx] = Number(target.value);
+    elNext.disabled = false;
+  }
+}
+
+function computeScore(){
+  return answers.reduce((acc, v, i) => acc + (v === QUESTIONS[i].c ? 1 : 0), 0);
+}
+
+function confetti(){
+  elFx.innerHTML = "";
+  elFx.classList.remove('hide');
+
+  const colors = ["#4ade80","#22d3ee","#60a5fa","#f472b6","#facc15","#fb7185"];
+  const N = 140;
+  const w = window.innerWidth;
+
+  for(let i=0;i<N;i++){
+    const d = document.createElement('div');
+    d.className = 'c';
+    d.style.setProperty('--sx', Math.random()*w + 'px');
+    d.style.setProperty('--ex', (Math.random()*w + (Math.random()>.5? 60 : -60)) + 'px');
+    d.style.background = colors[Math.floor(Math.random()*colors.length)];
+    d.style.left = (Math.random()*100) + '%';
+    d.style.top = '-5%';
+    d.style.transform = `translate(-50%,-50%) rotate(${Math.random()*360}deg)`;
+    d.style.animationDelay = (Math.random()*0.6)+'s';
+    d.style.opacity = .85;
+    elFx.appendChild(d);
+  }
+  setTimeout(()=> elFx.classList.add('hide'), 2300);
+}
+
+function finishExam(timeExpired=false){
+  // lock
+  clearInterval(timerId);
+  elExam.classList.add('hide');
+
+  const score = computeScore();
+  const passed = score > PASS_LIMIT;
+
+  elScore.textContent = `${score} / ${TOTAL}`;
+  document.getElementById('candidate-pill').innerHTML = `Candidat : <strong id="candidate-name">${nameVal}</strong>`;
+
+  if(passed){
+    elResult.classList.remove('fail'); elResult.classList.add('pass');
+    elBadge.textContent = "🎉 Félicitations";
+    elResultTitle.innerHTML = `Très bien, ${nameVal} !`;
+    elResultSub.innerHTML = `Vous avez <strong>validé</strong> la formation <em>Data Science Level&nbsp;1</em>.`;
+    confetti();
+  }else{
+    elResult.classList.remove('pass'); elResult.classList.add('fail');
+    elBadge.textContent = timeExpired ? "⏱️ Temps écoulé" : "Résultat";
+    elResultTitle.innerHTML = `Merci, ${nameVal}.`;
+    elResultSub.textContent = `Vous n’avez pas encore atteint le seuil de validation (score > 10). Vous pouvez réessayer.`;
+  }
+  elResult.classList.remove('hide');
+}
+
+function resetAll(){
+  idx = 0;
+  answers.fill(null);
+  timeLeft = 15*60;
+  renderTimer();
+  elBar.style.width = '0%';
+  elResult.classList.add('hide');
+  elExam.classList.remove('hide');
+  renderQuestion(idx);
+  startTimer();
+}
+
+/* --------------------------- Handlers ---------------------------- */
+elStart.addEventListener('click', () => {
+  const v = (elName.value || "").trim();
+  if(!v){ elName.focus(); return; }
+  nameVal = v;
+  elCandidateName.textContent = nameVal;
+  elGate.classList.add('hide');
+  elExam.classList.remove('hide');
+  startTs = Date.now();
+  startTimer();
+  renderQuestion(idx);
+});
+
+elNext.addEventListener('click', () => {
+  if(answers[idx] === null) return;
+  idx++;
+  if(idx >= TOTAL){
+    finishExam(false);
+  }else{
+    renderQuestion(idx);
+  }
+});
+
+elRetry.addEventListener('click', () => {
+  // reset gate? keep the same name
+  resetAll();
+});
+
+/* Allow Enter to start */
+elName.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter'){ elStart.click(); }
+});
+</script>
+</body>
+</html>
